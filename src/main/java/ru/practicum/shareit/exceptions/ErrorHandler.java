@@ -28,4 +28,17 @@ public class ErrorHandler {
     public Map<String, String> handleConflict(ConflictException ex) {
         return Map.of("error", ex.getMessage());
     }
+
+    @ExceptionHandler(BadRequestException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleBadRequest(BadRequestException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public Map<String, String> handleForbidden(ForbiddenException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
 }

@@ -43,7 +43,7 @@ public class ItemController {
     public List<ItemDTO> search(@RequestParam String text) {
         return itemService.search(text);
     }
-    
+
     @PostMapping("/{itemId}/comment")
     public CommentDto addComment(@RequestHeader("X-Sharer-User-Id") Long userId,
                                  @PathVariable Long itemId,

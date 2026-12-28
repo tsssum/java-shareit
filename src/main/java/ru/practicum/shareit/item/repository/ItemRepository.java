@@ -1,20 +1,23 @@
 package ru.practicum.shareit.item.repository;
 
-import ru.practicum.shareit.item.dto.ItemDTO;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import ru.practicum.shareit.item.model.Item;
 
 import java.util.List;
-import java.util.Optional;
 
-public interface ItemRepository {
+public interface ItemRepository extends JpaRepository<Item, Long> {
+    List<Item> findByOwnerId(Long ownerId);
 
-    List<Item> findByUserId(long userId);
-
-    Optional<Item> findById(long id);
-
-    Item save(Item item);
-
-    void update(Long itemId, ItemDTO itemDTO);
-
-    List<Item> search(String text);
+    @Query("""
+            SELECT i
+            FROM Item i
+            WHERE i.available = true
+            AND (
+                LOWER(i.name) LIKE LOWER(CONCAT('%', :text, '%'))
+                OR LOWER(i.description) LIKE LOWER(CONCAT('%', :text, '%'))
+            )
+            """)
+    List<Item> search(@Param("text") String text);
 }
